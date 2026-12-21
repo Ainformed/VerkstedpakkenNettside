@@ -12,6 +12,8 @@ type Integration = {
   name: string;
   cat: Exclude<CatKey, "alle">;
   logo?: { src: string; alt: string; className?: string };
+  // Tekst ved siden av logoen, der logoen alene ikke sier hvilket produkt det er.
+  logoSuffix?: string;
   logoText?: string;
   logoColor?: string;
   comingSoon?: boolean;
@@ -51,11 +53,13 @@ const INTEGRATIONS: Integration[] = [
     logo: { src: "/design/logos/visma-business-nxt.svg", alt: "Visma Business NXT" },
   },
   {
-    // 22.11.2026: Visma Enterprise, med Vismas offisielle logo (Visma Enterprise har ingen egen logo)
+    // 22.11.2026: Visma Enterprise, med Vismas offisielle logo (Visma Enterprise har ingen egen logo).
+    // 21.12.2026: «Enterprise» står ved siden av, ellers ser kortet bare ut som «Visma» (Nichlas).
     id: "vismaenterprise",
     name: "Visma Enterprise",
     cat: "regnskap",
-    logo: { src: "/design/logos/visma-enterprise.svg", alt: "Visma Enterprise", className: "logo-wide" },
+    logo: { src: "/design/logos/visma-enterprise.svg", alt: "Visma", className: "logo-suffixed" },
+    logoSuffix: "Enterprise",
   },
   {
     id: "24sevenoffice",
@@ -149,6 +153,12 @@ const INTEGRATIONS: Integration[] = [
     logo: { src: "/design/logos/norskbildelkatalog.png", alt: "Norsk Bildelkatalog", className: "logo-compact" },
   },
   {
+    id: "gsbildeler",
+    name: "GS Bildeler",
+    cat: "deler",
+    logo: { src: "/design/logos/gs-bildeler.png", alt: "GS Bildeler" },
+  },
+  {
     id: "vegvesen",
     name: "Statens vegvesen",
     cat: "kjoretoy",
@@ -183,6 +193,12 @@ const INTEGRATIONS: Integration[] = [
     name: "PKK Huset",
     cat: "kjoretoy",
     logo: { src: "/design/logos/pkkhuset.png", alt: "PKK Huset" },
+  },
+  {
+    id: "euromek",
+    name: "EuroMek",
+    cat: "kjoretoy",
+    logo: { src: "/design/logos/euromek.png", alt: "EuroMek" },
   },
   {
     id: "claude",
@@ -232,11 +248,14 @@ export default function IntegrationCatalog({ t }: { t: IntegrasjonerDict }) {
             <div className="integ-card" key={card.name} data-cat={card.cat}>
               <div className="ic-logo">
                 {card.logo ? (
-                  <img
-                    src={card.logo.src}
-                    alt={card.logo.alt}
-                    className={card.logo.className}
-                  />
+                  <>
+                    <img
+                      src={card.logo.src}
+                      alt={card.logo.alt}
+                      className={card.logo.className}
+                    />
+                    {card.logoSuffix && <span className="ic-logo-suffix">{card.logoSuffix}</span>}
+                  </>
                 ) : (
                   <span
                     style={{
