@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useState } from "react";
 import { bestillTilbud, type BestillState } from "@/app/actions/bestillTilbud";
 import { NETTSIDE_PRIS, OPPSLAG_PRIS, erGyldigKombinasjon, formaterProsent, type Trinn } from "@/lib/pricing";
-import { BETALING, BINDING, kr, regnUt, type Tilbud } from "@/lib/tilbud";
+import { BETALING, BINDING, fratrekkTekst, kr, regnUt, type Tilbud } from "@/lib/tilbud";
 
 const TRINN: readonly Trinn[] = [0, 1, 2];
 
@@ -91,7 +91,7 @@ export default function TilbudKalkulator({ t, nokkel }: { t: Tilbud; nokkel: str
               {rad(`${t.mekanikere} mekanikere × ${kr(p.perMek)}${mnd}`, kr(p.mek))}
               {oppslag ? rad(`Kjøretøyoppslag${mnd}`, kr(p.oppslagSum)) : null}
               {nettside ? rad(`Nettside${mnd}`, kr(p.nettsideSum)) : null}
-              {rad(`Fratrekk ${t.fratrekkNavn}, ${t.fratrekkManeder} måneder`, `−${kr(p.fratrekk)}`, "kvitt-spart")}
+              {rad(fratrekkTekst(t), `−${kr(p.fratrekk)}`, "kvitt-spart")}
             </div>
             <div className="kvitt-total">
               <span className="kvitt-total-navn">{BETALING[betaling]}</span>

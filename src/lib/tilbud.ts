@@ -13,7 +13,6 @@ export type Tilbud = {
   mekanikerManedlig: number;
   /** Fratrekk for oppsigelsestid i dagens program: måneder av 12, bare av lisensene. */
   fratrekkManeder: number;
-  fratrekkNavn: string;
 };
 
 export const BINDING = ["1 måned", "6 måneder", "1 år"] as const;
@@ -41,6 +40,9 @@ export function regnUt(t: Tilbud, binding: Trinn, betaling: Trinn, oppslag: bool
     spartIAret: ore(full - ((admin + mek) * 12) / maneder),
   };
 }
+
+/** Teksten på fratrekket, på skjermen og i e-posten. */
+export const fratrekkTekst = (t: Tilbud) => `Fratrekk ${t.fratrekkManeder} mnd oppsigelse i dagens program`;
 
 /** «7 536,25» når det er øre, ellers «4 380,-». */
 export function kr(n: number): string {

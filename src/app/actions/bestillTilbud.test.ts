@@ -8,7 +8,7 @@ vi.mock("@/lib/tilbud-kryptert", async () => {
   const { createCipheriv, randomBytes } = await import("node:crypto");
   const iv = randomBytes(12);
   const c = createCipheriv("aes-256-gcm", Buffer.from("ab".repeat(32), "hex"), iv);
-  const t = { firma: "Test & Bil AS", admin: 2, mekanikere: 5, adminListe: 1000, mekanikerListe: 500, adminArlig: 40, mekanikerManedlig: 10, fratrekkManeder: 3, fratrekkNavn: "Gammelt" };
+  const t = { firma: "Test & Bil AS", admin: 2, mekanikere: 5, adminListe: 1000, mekanikerListe: 500, adminArlig: 40, mekanikerManedlig: 10, fratrekkManeder: 3 };
   const d = Buffer.concat([c.update(JSON.stringify(t), "utf8"), c.final()]);
   return { TILBUD_KRYPTERT: [randomBytes(80).toString("base64"), Buffer.concat([iv, c.getAuthTag(), d]).toString("base64")] };
 });
@@ -28,6 +28,7 @@ describe("bestillTilbud", () => {
     const m = h.send.mock.calls[0]![0];
     expect(m.to).toEqual(["x@verkstedpakken.no"]);
     expect(m.subject.replace(/\s/g, " ")).toBe("Bestilling: Test & Bil AS, 1 år, 29 370,- eks. mva");
+    expect(m.html).toContain("Fratrekk 3 mnd oppsigelse i dagens program");
     expect(m.html).toContain("Test &amp; Bil AS");
   });
   it("avvist av Resend: kunden får ikke takk", async () => {
