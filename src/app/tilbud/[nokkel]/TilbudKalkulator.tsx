@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useState } from "react";
 import { bestillTilbud, type BestillState } from "@/app/actions/bestillTilbud";
 import { NETTSIDE_PRIS, OPPSLAG_PRIS, erGyldigKombinasjon, formaterProsent, type Trinn } from "@/lib/pricing";
-import { BETALING, BINDING, fratrekkTekst, kr, regnUt, type Tilbud } from "@/lib/tilbud";
+import { ADMIN_START, BETALING, BINDING, fratrekkTekst, kr, regnUt, type Tilbud } from "@/lib/tilbud";
 
 const TRINN: readonly Trinn[] = [0, 1, 2];
 
@@ -70,7 +70,7 @@ export default function TilbudKalkulator({ t, nokkel }: { t: Tilbud; nokkel: str
     <>
       <div className="pris-panel">
         <div className="pkort-rad">
-          <Kort klasse="pkort-admin" navn="Admin / kundemottaker" antall={`${t.admin} lisenser`} liste={t.adminListe} pris={p.perAdmin} rabatt={p.adminRabatt} per="per bruker/mnd" />
+          <Kort klasse="pkort-admin" navn="Admin / kundemottaker" antall={`${t.admin} lisenser`} liste={ADMIN_START} pris={p.perAdmin} rabatt={p.adminRabatt} per="per bruker/mnd" />
           <Kort klasse="pkort-mek" navn="Mekaniker" antall={`${t.mekanikere} lisenser`} liste={t.mekanikerListe} pris={p.perMek} rabatt={p.mekRabatt} per="per mekaniker/mnd" />
         </div>
         <div className="panel-topp tilbud-valg">
