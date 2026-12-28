@@ -2,7 +2,7 @@
 
 import { erGyldigKombinasjon, type Trinn } from "@/lib/pricing";
 import { checkRateLimit, emailLayout, escape, getClientIp, resend, row } from "@/lib/skjema-epost";
-import { BETALING, BINDING, kr, regnUt } from "@/lib/tilbud";
+import { BETALING, BINDING, fratrekkTekst, kr, regnUt } from "@/lib/tilbud";
 import { finnTilbud } from "@/lib/tilbud-lager";
 
 export type BestillState = { success: boolean; error: string };
@@ -44,7 +44,7 @@ export async function bestillTilbud(_prev: BestillState, formData: FormData): Pr
       ${row("Mekaniker", `${t.mekanikere} × ${kr(p.perMek)}${mnd} = ${kr(p.mek)}`)}
       ${row("Kjøretøyoppslag", oppslag ? kr(p.oppslagSum) : "Nei")}
       ${row("Nettside med bookingportal", nettside ? kr(p.nettsideSum) : "Nei")}
-      ${row(`Fratrekk ${escape(t.fratrekkNavn)}, ${t.fratrekkManeder} måneder`, `−${kr(p.fratrekk)}`)}
+      ${row(fratrekkTekst(t), `−${kr(p.fratrekk)}`)}
       ${row("Bekreftet", "Ja, huket av")}
       ${row("Sum eks. mva", `<b>${kr(p.total)}</b>`)}
     </table>`;

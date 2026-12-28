@@ -19,6 +19,8 @@ const STIL = `
 .page-pris-kalk .tilbud-bekreft input:checked + .valg-boks::after { opacity: 1; }
 .page-pris-kalk .tilbud-bekreft input:focus-visible + .valg-boks { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tilbud-bestill .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.page-pris-kalk .kvitt-rad.kvitt-spart { height: auto; min-height: 44px; white-space: normal; line-height: 1.35; }
+.kvitt-spart span:last-child { white-space: nowrap; }
 .tilbud-tilleggspris { margin-left: auto; white-space: nowrap; }
 .page-pris-kalk .tilbud-valg .kvitt-total { height: 60px; }
 `;
