@@ -13,7 +13,8 @@ export default function proxy(req: NextRequest) {
     url.pathname = pathname.slice(`/${DEFAULT_LOCALE}`.length) || "/";
     return NextResponse.redirect(url, 308);
   }
-  if (isLocale(first)) return NextResponse.next();
+  // Tilbudene (app/tilbud) ligger utenfor [lang] og har egen ramme uten sporing.
+  if (isLocale(first) || first === "tilbud") return NextResponse.next();
 
   const url = req.nextUrl.clone();
   url.pathname = `/${DEFAULT_LOCALE}${pathname === "/" ? "" : pathname}`;
