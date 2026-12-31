@@ -106,27 +106,23 @@ const INTEGRATIONS: Integration[] = [
     cat: "betaling",
     logo: { src: "/design/logos/susoft.png", alt: "Susoft", className: "logo-wide" },
   },
-  // Bygget, men ikke åpnet for verkstedene ennå. Fjern status når de er i drift.
   {
     id: "vipps",
     name: "Vipps",
     cat: "betaling",
     logo: { src: "/design/logos/vipps.png", alt: "Vipps", className: "logo-wide" },
-    status: "underUtvikling",
   },
   {
     id: "spense",
     name: "Spense",
     cat: "betaling",
-    logoText: "Spense",
-    status: "underUtvikling",
+    logo: { src: "/design/logos/spense.png", alt: "Spense", className: "logo-compact" },
   },
   {
     id: "sharebox",
     name: "Sharebox",
     cat: "nokkelskap",
-    logoText: "Sharebox",
-    status: "underUtvikling",
+    logo: { src: "/design/logos/sharebox.png", alt: "Sharebox", className: "logo-suffixed" },
   },
   {
     id: "bilxtra",
@@ -205,7 +201,7 @@ const INTEGRATIONS: Integration[] = [
     id: "autodata",
     name: "Autodata",
     cat: "kjoretoy",
-    logoText: "Autodata",
+    logo: { src: "/design/logos/autodata.svg", alt: "Autodata", className: "logo-wide" },
     status: "underUtvikling",
   },
   {
