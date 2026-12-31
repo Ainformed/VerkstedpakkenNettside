@@ -1138,7 +1138,7 @@ img.m-opptak.m-support { transform-origin: 50% 100%; transform: translate(-3%, 1
 .i-scene { position: relative; height: 444px; margin-top: 8px; --rx: min(440px, 39cqw); --ry: 100px; --cy: 214px; --nb: 68px; }
 .i-ring { position: absolute; left: 50%; top: var(--cy); width: 0; height: 0; }
 .i-b { position: absolute; left: -52px; top: -38px; width: 104px; height: 76px; display: grid; place-items: center; border-radius: 16px; background: #fff; border: 1.5px solid var(--kant);
-  --a: calc((var(--i) / 30 - var(--R, 0)) * 1turn); --c: cos(var(--a)); --f: clamp(0, (var(--c) - 0.9781) / 0.0219, 1);
+  --a: calc((var(--i) / 29 - var(--R, 0)) * 1turn); --c: cos(var(--a)); --f: clamp(0, (var(--c) - 0.9766) / 0.0234, 1);
   transform: translate(calc(sin(var(--a)) * var(--rx)), calc(var(--c) * var(--ry))) scale(calc(0.56 + 0.22 * (var(--c) + 1) + 0.42 * var(--f)));
   z-index: calc(var(--c) * 100 + 100);
   border-color: color-mix(in srgb, var(--bla) calc(var(--f) * 100%), var(--kant)); box-shadow: 0 0 0 calc(var(--f) * 5px) #DCE8FF; }
@@ -1149,8 +1149,8 @@ img.m-opptak.m-support { transform-origin: 50% 100%; transform: translate(-3%, 1
 .i-arm.v { transform-origin: 89.95px 126.74px; transform: rotate(calc(sin(var(--F, 0) * 180deg) * 22deg)); }
 .i-arm.h { transform-origin: 269.65px 126.74px; transform: rotate(calc(sin(var(--F, 0) * 180deg) * -22deg)); }
 .i-navn { position: absolute; left: 0; right: 0; top: calc(var(--cy) + var(--ry) + var(--nb)); height: 56px; }
-.i-n { position: absolute; left: 0; right: 0; top: 0; text-align: center; --a: calc((var(--i) / 30 - var(--R, 0)) * 1turn);
-  opacity: clamp(0, (cos(var(--a)) - 0.99452) / 0.004, 1); }
+.i-n { position: absolute; left: 0; right: 0; top: 0; text-align: center; --a: calc((var(--i) / 29 - var(--R, 0)) * 1turn);
+  opacity: clamp(0, (cos(var(--a)) - 0.99414) / 0.004, 1); }
 .i-n b { display: block; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--navy); }
 .i-n small { display: block; margin-top: 2px; font-size: 16px; color: var(--ink2); }
 .i-lenke-rad { margin: 22px 0 0; text-align: center; }
@@ -1159,7 +1159,7 @@ img.m-opptak.m-support { transform-origin: 50% 100%; transform: translate(-3%, 1
 .i-lenke:focus-visible { outline: 3px solid var(--bla); outline-offset: 3px; }
 .ix0 { --i: 0; } .ix1 { --i: 1; } .ix2 { --i: 2; } .ix3 { --i: 3; } .ix4 { --i: 4; } .ix5 { --i: 5; } .ix6 { --i: 6; } .ix7 { --i: 7; } .ix8 { --i: 8; } .ix9 { --i: 9; }
 .ix10 { --i: 10; } .ix11 { --i: 11; } .ix12 { --i: 12; } .ix13 { --i: 13; } .ix14 { --i: 14; } .ix15 { --i: 15; } .ix16 { --i: 16; } .ix17 { --i: 17; } .ix18 { --i: 18; } .ix19 { --i: 19; }
-.ix20 { --i: 20; } .ix21 { --i: 21; } .ix22 { --i: 22; } .ix23 { --i: 23; } .ix24 { --i: 24; } .ix25 { --i: 25; } .ix26 { --i: 26; } .ix27 { --i: 27; } .ix28 { --i: 28; } .ix29 { --i: 29; }
+.ix20 { --i: 20; } .ix21 { --i: 21; } .ix22 { --i: 22; } .ix23 { --i: 23; } .ix24 { --i: 24; } .ix25 { --i: 25; } .ix26 { --i: 26; } .ix27 { --i: 27; } .ix28 { --i: 28; }
 
 /* Prisdelen før bunnen (21.11.2026, etter Folios «Farvel til skjulte gebyrer», på vår måte og uten lyseblått felt) */
 .vh-pris { padding: 0 0 8px; background: #fff; }
