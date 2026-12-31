@@ -80,4 +80,7 @@
 .page-integrasjoner .integ-card .ic-logo { width: 100%; justify-content: center; }
 .page-integrasjoner .integ-card .ic-logo img { object-position: center; }
 .page-integrasjoner .integ-card .ic-title { justify-content: center; }
+/* 31.12.2026: samme høyde på alle kort, også de med navn under logoen. «Under utvikling» står i hjørnet. */
+.page-integrasjoner .integ-card { min-height: 174px; justify-content: center; }
+.page-integrasjoner .integ-card .ic-soon { position: absolute; top: 12px; right: 12px; }
 .page-integrasjoner .integ-card .ic-cat { position: static; order: 3; margin-top: -4px; }

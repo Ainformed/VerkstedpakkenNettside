@@ -390,7 +390,7 @@ state = Object.assign({ meny: false }, { steg: null, pause: false, rull: false, 
       }
     }
 
-    // Integrasjonene: ringen dreier ett hakk om gangen på klokka, hele runden (30 hakk), med en liten pause mellom
+    // Integrasjonene: ringen dreier ett hakk om gangen på klokka, hele runden (29 hakk), med en liten pause mellom
     // hakkene så navnet under rekker å leses. 21.11.2026: «istedenfor at denne scroller når man scrolelr ned så kan
     // den bare fortsette å rulle i ett tempo så den kan gå hele runden». Før fulgte den rullingen (tolv hakk).
     const scene = el.querySelector('.i-scene');
@@ -398,14 +398,14 @@ state = Object.assign({ meny: false }, { steg: null, pause: false, rull: false, 
       let U = 0;
       if (!this.staarStille()) {
         U = this._U || 0;
-        if (!this.state.pause) U = (U + dt / 1700) % 30;
+        if (!this.state.pause) U = (U + dt / 1700) % 29;
       }
       this._U = U;
       const hakk = Math.floor(U);
       const f = U - hakk;
       const x = Math.max(0, Math.min(1, (f - 0.3) / 0.5));
       const glid = x * x * (3 - 2 * x);
-      const R = (hakk + glid) / 30;
+      const R = (hakk + glid) / 29;
       if (R !== this._sattR) {
         el.style.setProperty('--R', R.toFixed(5));
         el.style.setProperty('--F', glid.toFixed(3));
@@ -1568,7 +1568,7 @@ return (
             </div>
             {" "}
             <p className="vh-sr">
-              {T("Verkstedpakken kobles til Tripletex, Fiken, MEKO, PowerOffice GO, Statens vegvesen, Visma eAccounting, MECA, ChatGPT, BilXtra, 24SevenOffice, Susoft, HaynesPro, Conta, Unimicro, PKK Huset, Systima, Bildeler.no, Visma Business NXT, Norsk Bildelkatalog, T-PRO, AutoFrontal, Flak, macsData, Visma Enterprise, Gemini, Romnes, SpareBank 1 Regnskap, BUS, Claude og DNB Regnskap.")}
+              {T("Verkstedpakken kobles til Tripletex, Fiken, MEKO, PowerOffice GO, Statens vegvesen, Visma eAccounting, MECA, ChatGPT, BilXtra, 24SevenOffice, Susoft, HaynesPro, Conta, Unimicro, PKK Huset, Systima, Bildeler.no, Visma Business NXT, Norsk Bildelkatalog, T-PRO, AutoFrontal, Flak, macsData, Visma Enterprise, Romnes, SpareBank 1 Regnskap, BUS, Claude og DNB Regnskap.")}
             </p>
             {" "}
             <div className="i-scene" aria-hidden="true">
@@ -1672,26 +1672,22 @@ return (
                 </i>
                 {" "}
                 <i className="i-b ix24">
-                  <img src="/design/logos/gemini.png" alt="" loading="lazy" decoding="async" />
-                </i>
-                {" "}
-                <i className="i-b ix25">
                   <img src="/design/logos/romnes.png" alt="" loading="lazy" decoding="async" />
                 </i>
                 {" "}
-                <i className="i-b ix26">
+                <i className="i-b ix25">
                   <img src="/design/logos/sparebank1.svg" alt="" loading="lazy" decoding="async" />
                 </i>
                 {" "}
-                <i className="i-b ix27">
+                <i className="i-b ix26">
                   <img src="/design/logos/bus.png" alt="" loading="lazy" decoding="async" />
                 </i>
                 {" "}
-                <i className="i-b ix28">
+                <i className="i-b ix27">
                   <img src="/design/logos/claude.svg" alt="" loading="lazy" decoding="async" />
                 </i>
                 {" "}
-                <i className="i-b ix29">
+                <i className="i-b ix28">
                   <img src="/design/logos/dnb.svg" alt="" loading="lazy" decoding="async" />
                 </i>
                 {" "}
@@ -1953,15 +1949,6 @@ return (
                 {" "}
                 <span className="i-n ix24">
                   <b>
-                    {T("Gemini")}
-                  </b>
-                  <small>
-                    {T("AI")}
-                  </small>
-                </span>
-                {" "}
-                <span className="i-n ix25">
-                  <b>
                     {T("Romnes")}
                   </b>
                   <small>
@@ -1969,7 +1956,7 @@ return (
                   </small>
                 </span>
                 {" "}
-                <span className="i-n ix26">
+                <span className="i-n ix25">
                   <b>
                     {T("SpareBank 1 Regnskap")}
                   </b>
@@ -1978,7 +1965,7 @@ return (
                   </small>
                 </span>
                 {" "}
-                <span className="i-n ix27">
+                <span className="i-n ix26">
                   <b>
                     {T("BUS")}
                   </b>
@@ -1987,7 +1974,7 @@ return (
                   </small>
                 </span>
                 {" "}
-                <span className="i-n ix28">
+                <span className="i-n ix27">
                   <b>
                     {T("Claude")}
                   </b>
@@ -1996,7 +1983,7 @@ return (
                   </small>
                 </span>
                 {" "}
-                <span className="i-n ix29">
+                <span className="i-n ix28">
                   <b>
                     {T("DNB Regnskap")}
                   </b>

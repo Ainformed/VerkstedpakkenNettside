@@ -16,10 +16,12 @@ type Integration = {
   logoSuffix?: string;
   logoText?: string;
   logoColor?: string;
-  comingSoon?: boolean;
+  // Navnet under logoen, der logoen alene ikke er kjent nok (Nichlas 31.12.2026).
+  showName?: boolean;
+  status?: "underUtvikling";
 };
 
-const CATEGORIES: CatKey[] = ["alle", "regnskap", "betaling", "deler", "kjoretoy", "ki"];
+const CATEGORIES: CatKey[] = ["alle", "regnskap", "betaling", "nokkelskap", "deler", "kjoretoy", "ki"];
 
 const INTEGRATIONS: Integration[] = [
   {
@@ -105,6 +107,24 @@ const INTEGRATIONS: Integration[] = [
     logo: { src: "/design/logos/susoft.png", alt: "Susoft", className: "logo-wide" },
   },
   {
+    id: "vipps",
+    name: "Vipps",
+    cat: "betaling",
+    logo: { src: "/design/logos/vipps.png", alt: "Vipps", className: "logo-wide" },
+  },
+  {
+    id: "spense",
+    name: "Spense",
+    cat: "betaling",
+    logo: { src: "/design/logos/spense.png", alt: "Spense", className: "logo-compact" },
+  },
+  {
+    id: "sharebox",
+    name: "Sharebox",
+    cat: "nokkelskap",
+    logo: { src: "/design/logos/sharebox.png", alt: "Sharebox", className: "logo-suffixed" },
+  },
+  {
     id: "bilxtra",
     name: "BilXtra",
     cat: "deler",
@@ -150,7 +170,8 @@ const INTEGRATIONS: Integration[] = [
     id: "nbk",
     name: "Norsk Bildelkatalog",
     cat: "deler",
-    logo: { src: "/design/logos/norskbildelkatalog.png", alt: "Norsk Bildelkatalog", className: "logo-compact" },
+    logo: { src: "/design/logos/norskbildelkatalog.png", alt: "", className: "logo-compact" },
+    showName: true,
   },
   {
     id: "gsbildeler",
@@ -175,6 +196,13 @@ const INTEGRATIONS: Integration[] = [
     name: "macsData",
     cat: "kjoretoy",
     logo: { src: "/design/logos/macsdata.svg", alt: "macsData fra Hella Gutmann", className: "logo-wide" },
+  },
+  {
+    id: "autodata",
+    name: "Autodata",
+    cat: "kjoretoy",
+    logo: { src: "/design/logos/autodata.svg", alt: "Autodata", className: "logo-wide" },
+    status: "underUtvikling",
   },
   {
     id: "autofrontal",
@@ -204,19 +232,15 @@ const INTEGRATIONS: Integration[] = [
     id: "claude",
     name: "Claude",
     cat: "ki",
-    logo: { src: "/design/logos/claude.svg", alt: "Claude" },
+    logo: { src: "/design/logos/claude.svg", alt: "" },
+    showName: true,
   },
   {
     id: "chatgpt",
     name: "ChatGPT",
     cat: "ki",
-    logo: { src: "/design/logos/chatgpt.png", alt: "ChatGPT" },
-  },
-  {
-    id: "gemini",
-    name: "Gemini",
-    cat: "ki",
-    logo: { src: "/design/logos/gemini.png", alt: "Gemini" },
+    logo: { src: "/design/logos/chatgpt.png", alt: "" },
+    showName: true,
   },
 ];
 
@@ -270,12 +294,13 @@ export default function IntegrationCatalog({ t }: { t: IntegrasjonerDict }) {
                 )}
               </div>
               <span className="ic-cat">{t.categories[card.cat]}</span>
-              {/* 22.11.2026: Henrik «Droppe navnene under»: logoen viser navnet, så bare «Kommer snart» står under */}
-              {card.comingSoon && (
+              {/* 22.11.2026: Henrik «Droppe navnene under»: logoen viser navnet. Unntak: showName. */}
+              {card.showName && (
                 <div className="ic-title">
-                  <span className="ic-soon">{t.comingSoon}</span>
+                  <h3>{card.name}</h3>
                 </div>
               )}
+              {card.status && <span className="ic-soon">{t[card.status]}</span>}
             </div>
           ))}
         </div>
